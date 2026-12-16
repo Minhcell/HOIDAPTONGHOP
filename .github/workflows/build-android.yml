@@ -53,6 +53,11 @@ jobs:
             echo "::warning::Chưa có secrets KEYSTORE_* — APK ký bằng khoá debug (mỗi lần build khác khoá, cài bản mới phải gỡ bản cũ)."
           fi
 
+      - name: Chèn khóa kích hoạt
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: ""
+        run: bash "$GITHUB_WORKSPACE/tools/unlock/inject.sh"
       - name: Build APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
